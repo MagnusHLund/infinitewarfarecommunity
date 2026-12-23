@@ -5,13 +5,15 @@ import { imageMarkdown } from './guideWriterUtils'
 interface Props {
   images: LocalImage[]
   onFilesSelected: (files: FileList | null) => void
-  onCopyMarkdown: (image: LocalImage) => void
+  onDownloadMarkdown: (image: LocalImage) => void
+  onDownloadMarkdownImage: (image: LocalImage) => void
 }
 
 export default function GuideImageManager({
   images,
   onFilesSelected,
-  onCopyMarkdown,
+  onDownloadMarkdown: onDownloadMarkdown,
+  onDownloadMarkdownImage: onDownloadMarkdownImage,
 }: Props) {
   const imageInput = useRef<HTMLInputElement>(null)
 
@@ -56,10 +58,18 @@ export default function GuideImageManager({
                 <button
                   className="button button-secondary"
                   type="button"
-                  aria-label={`Copy Markdown for ${image.name}`}
-                  onClick={() => onCopyMarkdown(image)}
+                  aria-label={`Download Markdown for ${image.name}`}
+                  onClick={() => onDownloadMarkdown(image)}
                 >
-                  Copy image Markdown
+                  Download Markdown
+                </button>
+                <button
+                  className="button button-secondary"
+                  type="button"
+                  aria-label={`Download Markdown for ${image.name}`}
+                  onClick={() => onDownloadMarkdownImage(image)}
+                >
+                  Download image Markdown
                 </button>
               </div>
             </article>

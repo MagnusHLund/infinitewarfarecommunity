@@ -10,7 +10,7 @@ interface Props {
   onMetadataChange: (field: keyof GuideMetadata, value: string) => void
   onMarkdownChange: (value: string) => void
   onImageFilesSelected: (files: FileList | null) => void
-  onImageMarkdownCopy: (image: LocalImage) => void
+  onDownloadMarkdownImage: (image: LocalImage) => void
   onGuideFilesSelected: (files: FileList | null) => void
 }
 
@@ -21,7 +21,7 @@ export default function GuideTextEditor({
   onMetadataChange,
   onMarkdownChange,
   onImageFilesSelected,
-  onImageMarkdownCopy,
+  onDownloadMarkdownImage,
   onGuideFilesSelected,
 }: Props) {
   return (
@@ -104,7 +104,7 @@ export default function GuideTextEditor({
           />
           <span className="guide-field-help">
             Use up to 5 distinct, relevant tags. Extra tags are omitted when
-            copying.
+            downloading.
           </span>
         </label>
         <label>
@@ -153,7 +153,8 @@ export default function GuideTextEditor({
       <GuideImageManager
         images={images}
         onFilesSelected={onImageFilesSelected}
-        onCopyMarkdown={onImageMarkdownCopy}
+        onDownloadMarkdown={onDownloadMarkdownImage}
+        onDownloadMarkdownImage={onDownloadMarkdownImage}
       />
       <p className="guide-editor-help">
         Your guide, details, and images are saved in this browser. Images are

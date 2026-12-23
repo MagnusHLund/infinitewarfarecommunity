@@ -5,7 +5,7 @@ interface Props {
   canPreview: boolean
   onTextMode: () => void
   onPreviewMode: () => void
-  onCopyMarkdown: () => void
+  onDownloadMarkdown: () => void
   onReset: () => void
 }
 
@@ -14,7 +14,7 @@ export default function GuideEditorToolbar({
   canPreview,
   onTextMode,
   onPreviewMode,
-  onCopyMarkdown,
+  onDownloadMarkdown,
   onReset,
 }: Props) {
   return (
@@ -51,9 +51,9 @@ export default function GuideEditorToolbar({
         <button
           className="button button-secondary"
           type="button"
-          onClick={onCopyMarkdown}
+          onClick={onDownloadMarkdown}
         >
-          Copy Markdown
+          Download Markdown
         </button>
         <button
           className="button button-secondary"

@@ -48,10 +48,7 @@ function yamlList(key: string, values: string[]) {
     : `${key}: []`
 }
 
-export function formatGuideMarkdown(
-  metadata: GuideMetadata,
-  markdown: string,
-) {
+export function formatGuideMarkdown(metadata: GuideMetadata, markdown: string) {
   return [
     '---',
     `title: ${yamlString(metadata.title)}`,
@@ -66,4 +63,25 @@ export function formatGuideMarkdown(
     '',
     markdown,
   ].join('\n')
+}
+
+export function downloadMarkdown(
+  content: string,
+  filename: string = 'guide.md',
+): void {
+  const blob = new Blob([content], {
+    type: 'text/markdown;charset=utf-8',
+  })
+
+  const url = URL.createObjectURL(blob)
+
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = filename
+
+  document.body.appendChild(anchor)
+  anchor.click()
+  document.body.removeChild(anchor)
+
+  URL.revokeObjectURL(url)
 }

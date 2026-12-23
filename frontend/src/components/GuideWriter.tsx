@@ -14,6 +14,7 @@ import {
   type LocalImage,
 } from './guide-writer/types'
 import {
+  downloadMarkdown,
   formatGuideMarkdown,
   imageMarkdown,
   readImage,
@@ -231,12 +232,12 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
     const hasExistingGuide =
       Boolean(
         metadata.title ||
-          metadata.description ||
-          metadata.category ||
-          metadata.author ||
-          metadata.tags ||
-          metadata.relatedArticles ||
-          markdown.trim(),
+        metadata.description ||
+        metadata.category ||
+        metadata.author ||
+        metadata.tags ||
+        metadata.relatedArticles ||
+        markdown.trim(),
       ) || imagesRef.current.length > 0
     if (
       hasExistingGuide &&
@@ -282,51 +283,53 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
     }
   }
 
-  async function copyGuideMarkdown() {
+  async function downloadGuideMarkdown() {
+    const guideTitle = metadata.title.trim() || 'preview-guide'
     if (!metadata.category) {
-      setMessage('Choose a topic before copying your guide.')
+      setMessage('Choose a topic before downloading your guide.')
       return
     }
     if (metadata.title.trim().length < 12) {
-      setMessage('Add a guide title with at least 12 characters before copying.')
+      setMessage(
+        'Add a guide title with at least 12 characters before downloading.',
+      )
       return
     }
     if (metadata.description.trim().length < 50) {
-      setMessage('Add a summary with at least 50 characters before copying.')
+      setMessage(
+        'Add a summary with at least 50 characters before downloading.',
+      )
       return
     }
     if (metadata.author.trim().length < 2) {
-      setMessage('Add a byline with at least 2 characters before copying.')
+      setMessage('Add a byline with at least 2 characters before downloading.')
       return
     }
     if (!metadata.tags.split(/[,\n]/).some((tag) => tag.trim())) {
-      setMessage('Add at least one relevant tag before copying.')
+      setMessage('Add at least one relevant tag before downloading.')
       return
     }
     if (!markdown.trim()) {
-      setMessage('Write your guide content before copying.')
+      setMessage('Write your guide content before downloading.')
       return
     }
 
     try {
-      await navigator.clipboard.writeText(
-        formatGuideMarkdown(metadata, markdown),
-      )
-      setMessage('Guide template and Markdown copied to the clipboard.')
+      const formattedMarkdown = formatGuideMarkdown(metadata, markdown)
+      downloadMarkdown(formattedMarkdown, `${guideTitle}.md`)
+      setMessage('Guide template and Markdown downloaded.')
     } catch {
-      setMessage(
-        'Could not access the clipboard. Copy the guide template and Markdown manually.',
-      )
+      setMessage('Could not write the guide template and Markdown.')
     }
   }
 
-  async function copyImageMarkdown(image: LocalImage) {
+  async function downloadImageMarkdown(image: LocalImage) {
     try {
-      await navigator.clipboard.writeText(imageMarkdown(image))
-      setMessage(`Markdown for ${image.name} copied to the clipboard.`)
+      downloadMarkdown(imageMarkdown(image), `${image.name}.md`)
+      setMessage(`Markdown for ${image.name} downloaded.`)
     } catch {
       setMessage(
-        'Could not access the clipboard. Select the image Markdown snippet and copy it manually.',
+        'Could not write the image Markdown. Select the snippet and copy it manually.',
       )
     }
   }
@@ -385,7 +388,7 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
         canPreview={Boolean(metadata.category)}
         onTextMode={showTextMode}
         onPreviewMode={showPreviewMode}
-        onCopyMarkdown={() => void copyGuideMarkdown()}
+        onDownloadMarkdown={() => void downloadGuideMarkdown()}
         onReset={resetGuide}
       />
       {mode === 'text' ? (
@@ -396,12 +399,16 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
           onMetadataChange={updateMetadata}
           onMarkdownChange={updateMarkdown}
           onImageFilesSelected={(files) => void updateImages(files)}
-          onImageMarkdownCopy={(image) => void copyImageMarkdown(image)}
+          onDownloadMarkdownImage={(image) => void downloadImageMarkdown(image)}
           onGuideFilesSelected={(files) => void importGuide(files)}
         />
       ) : (
         <div className="guide-preview-shell">
-          <div className="guide-preview-frame" ref={previewFrame} dangerouslySetInnerHTML={{ __html: previewDocument }} />
+          <div
+            className="guide-preview-frame"
+            ref={previewFrame}
+            dangerouslySetInnerHTML={{ __html: previewDocument }}
+          />
         </div>
       )}
       <p className="guide-editor-message" aria-live="polite">
