@@ -190,40 +190,6 @@ export function createGuidePreviewDocument(
             </footer>
           </article>
         </main>
-        <script>
-          const sections = document.querySelectorAll('.prose h2, .prose h3');
-          if (!sections.length) return;
-
-          const links = document.querySelectorAll('.table-of-contents a');
-          if (!links.length) return;
-
-          function updateActiveSection() {
-            const article = document.querySelector('.article-page');
-            if (!article) return;
-
-            const articleTop = article.getBoundingClientRect().top + window.scrollY;
-            const articleBottom = articleTop + article.offsetHeight;
-            const marker = window.scrollY + window.innerHeight * 0.35;
-
-            let current = null;
-            for (const heading of sections) {
-              const top = heading.getBoundingClientRect().top + window.scrollY;
-              if (top <= marker) current = heading;
-            }
-
-            for (const link of links) {
-              const target = link.getAttribute('href');
-              if (!target || !current) continue;
-              const heading = document.getElementById(target.slice(1));
-              if (heading === current) link.classList.add('is-active');
-              else link.classList.remove('is-active');
-            }
-          }
-
-          updateActiveSection();
-          window.addEventListener('scroll', updateActiveSection, { passive: true });
-          window.addEventListener('resize', updateActiveSection, { passive: true });
-        </script>
       </body>
     </html>`
 }

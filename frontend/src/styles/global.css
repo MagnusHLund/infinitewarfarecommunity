@@ -769,17 +769,6 @@ p {
   font-weight: 600;
 }
 
-.table-of-contents a.is-active::before {
-  display: inline-block;
-  width: 3px;
-  height: 1.1em;
-  margin-right: 0.35rem;
-  border-radius: 999px;
-  background: var(--blue-bright);
-  content: '';
-  vertical-align: -0.15em;
-}
-
 .table-of-contents .toc-nested {
   margin-left: 0.7rem;
   list-style-type: lower-alpha;
