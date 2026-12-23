@@ -737,6 +737,8 @@ p {
   border: 1px solid var(--line);
   border-radius: 13px;
   background: rgba(16, 23, 34, 0.8);
+  overflow: scroll;
+  max-height: 90vh;
 }
 
 .table-of-contents h2 {
@@ -1197,6 +1199,8 @@ p {
   .table-of-contents {
     position: static;
     max-width: 100%;
+    overflow: unset;
+    max-height: unset;
   }
 }
 
