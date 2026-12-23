@@ -10,13 +10,13 @@ body:
       placeholder: https://infinitewarfarecommunity.com/guides/example-guide/
     validations:
       required: true
-  - type: file
+  - type: upload
     id: updated_guide_markdown
     attributes:
       label: Complete updated guide Markdown
       description: Upload the complete updated guide Markdown file (.md), copied from the [on-site guide writer](https://infinitewarfarecommunity.com/write/preview). Include the whole guide, not only the changed sections, and attach any image files separately.
-      validations:
-        required: true
+    validations:
+      required: true
   - type: checkboxes
     id: publishing
     attributes:
