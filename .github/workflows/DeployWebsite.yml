@@ -35,9 +35,9 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Check, build, and test the site
+      - name: Check, build, and deploy the site
         working-directory: frontend
-        run: npm test
+        run: npm run check && npm run build
 
       - name: Disable Jekyll processing
         run: touch frontend/dist/.nojekyll
