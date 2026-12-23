@@ -12,7 +12,6 @@ import {
   guideStorageKeys,
   type GuideMetadata,
   type LocalImage,
-  previewHeightMessage,
 } from './guide-writer/types'
 import {
   formatGuideMarkdown,
@@ -46,7 +45,7 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
   const [metadata, setMetadata] = useState(defaultMetadata)
   const [images, setImages] = useState<LocalImage[]>([])
   const [message, setMessage] = useState('')
-  const previewFrame = useRef<HTMLIFrameElement>(null)
+  const previewFrame = useRef<HTMLDivElement>(null)
   const imagesRef = useRef<LocalImage[]>([])
   const imageResetRevision = useRef(0)
   const imageWriteQueue = useRef<Promise<void>>(Promise.resolve())
@@ -133,33 +132,6 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
 
   useEffect(() => {
     restoreLocalImages()
-  }, [])
-
-  useEffect(() => {
-    function resizePreview(event: MessageEvent) {
-      const frame = previewFrame.current
-      if (
-        event.source !== frame?.contentWindow ||
-        !event.data ||
-        typeof event.data !== 'object'
-      ) {
-        return
-      }
-
-      const data = event.data as Record<string, unknown>
-      if (
-        data.type !== previewHeightMessage ||
-        typeof data.height !== 'number' ||
-        !Number.isFinite(data.height)
-      ) {
-        return
-      }
-
-      frame.style.height = `${Math.max(800, Math.min(20_000, Math.ceil(data.height)))}px`
-    }
-
-    window.addEventListener('message', resizePreview)
-    return () => window.removeEventListener('message', resizePreview)
   }, [])
 
   const previewDocument = useMemo(
@@ -428,13 +400,9 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
           onGuideFilesSelected={(files) => void importGuide(files)}
         />
       ) : (
-        <iframe
-          ref={previewFrame}
-          className="guide-preview-frame"
-          title="Production-style guide preview"
-          sandbox="allow-scripts allow-top-navigation-by-user-activation"
-          srcDoc={previewDocument}
-        />
+        <div className="guide-preview-shell">
+          <div className="guide-preview-frame" ref={previewFrame} dangerouslySetInnerHTML={{ __html: previewDocument }} />
+        </div>
       )}
       <p className="guide-editor-message" aria-live="polite">
         {message}

@@ -224,13 +224,21 @@ body.guide-preview-body {
   color: var(--ink);
 }
 
+.guide-preview-shell {
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
 .guide-preview-frame {
   display: block;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  min-height: 800px;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
   border: 0;
-  background: transparent;
+  position: relative;
+  min-height: 800px;
+  overflow: hidden;
 }
 
 .guide-editor-message {

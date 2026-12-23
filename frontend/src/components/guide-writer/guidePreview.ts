@@ -1,7 +1,5 @@
 import GithubSlugger from 'github-slugger'
 import { marked } from 'marked'
-import siteStyles from '../../styles/global.css?inline'
-import { previewHeightMessage } from './types'
 import type { GuideMetadata, LocalImage, TocHeading } from './types'
 
 function escapeHtml(value: string) {
@@ -144,7 +142,7 @@ export function createGuidePreviewDocument(
     const guide = availableGuidesById.get(id)
     return guide
       ? [
-          `<li><a class="related-guide-link" href="/guides/${escapeHtml(guide.id)}/" target="_top"><span>${escapeHtml(guide.title)}</span><span class="related-guide-arrow" aria-hidden="true">→</span></a></li>`,
+          `<li><a class="related-guide-link" href="/guides/${escapeHtml(guide.id)}/"><span>${escapeHtml(guide.title)}</span><span class="related-guide-arrow" aria-hidden="true">→</span></a></li>`,
         ]
       : []
   })
@@ -160,17 +158,14 @@ export function createGuidePreviewDocument(
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; script-src 'unsafe-inline' https: http:; style-src 'unsafe-inline' https: http:; img-src 'self' data: blob: https: http:; font-src 'self' data: blob: https: http:; media-src 'self' data: blob: https: http:">
-        <style>${siteStyles}</style>
-        <style>html, body { background: transparent !important; }</style>
       </head>
       <body>
-        <main id="main-content">
+        <main>
           <article class="article-page">
             <nav class="breadcrumbs" aria-label="Breadcrumb">
               <ol>
-                <li><a href="/" target="_top">Home</a></li>
-                <li><a href="/guides/" target="_top">Guides</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/guides/">Guides</a></li>
                 <li><span aria-current="page">${title}</span></li>
               </ol>
             </nav>
@@ -191,17 +186,43 @@ export function createGuidePreviewDocument(
             ${relatedGuidesSection}
             <footer class="article-footer">
               <p>Need a teammate or a hand with another step? Ask the community.</p>
-              <a class="button button-primary" href="https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com" target="_top">Join the Discord</a>
+              <a class="button button-primary" href="https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com">Join the Discord</a>
             </footer>
           </article>
         </main>
         <script>
-          const reportHeight = () => parent.postMessage({
-            type: '${previewHeightMessage}',
-            height: document.documentElement.scrollHeight
-          }, '*');
-          new ResizeObserver(reportHeight).observe(document.documentElement);
-          reportHeight();
+          const sections = document.querySelectorAll('.prose h2, .prose h3');
+          if (!sections.length) return;
+
+          const links = document.querySelectorAll('.table-of-contents a');
+          if (!links.length) return;
+
+          function updateActiveSection() {
+            const article = document.querySelector('.article-page');
+            if (!article) return;
+
+            const articleTop = article.getBoundingClientRect().top + window.scrollY;
+            const articleBottom = articleTop + article.offsetHeight;
+            const marker = window.scrollY + window.innerHeight * 0.35;
+
+            let current = null;
+            for (const heading of sections) {
+              const top = heading.getBoundingClientRect().top + window.scrollY;
+              if (top <= marker) current = heading;
+            }
+
+            for (const link of links) {
+              const target = link.getAttribute('href');
+              if (!target || !current) continue;
+              const heading = document.getElementById(target.slice(1));
+              if (heading === current) link.classList.add('is-active');
+              else link.classList.remove('is-active');
+            }
+          }
+
+          updateActiveSection();
+          window.addEventListener('scroll', updateActiveSection, { passive: true });
+          window.addEventListener('resize', updateActiveSection, { passive: true });
         </script>
       </body>
     </html>`

@@ -687,7 +687,6 @@ p {
 }
 
 .article-page {
-  max-width: 920px;
   margin-inline: auto;
 }
 
@@ -752,6 +751,31 @@ p {
   padding-left: 1rem;
   color: var(--muted);
   font-size: 0.78rem;
+}
+
+.table-of-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.table-of-contents a:hover {
+  color: var(--ink);
+}
+
+.table-of-contents a.is-active {
+  color: var(--blue-bright);
+  font-weight: 600;
+}
+
+.table-of-contents a.is-active::before {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+  background: var(--blue-bright);
+  content: '';
+  vertical-align: -0.15em;
 }
 
 .table-of-contents .toc-nested {
@@ -1068,6 +1092,10 @@ p {
 .writer-note {
   margin-top: 1rem;
   font-size: 0.76rem;
+}
+
+.guide-preview-shell .guide-preview-frame main {
+  width: 100%;
 }
 
 .not-found-page {
