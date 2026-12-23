@@ -135,7 +135,7 @@ test('the guide landing page is indexed and the writer tool is not', async () =>
   const submissionFields = [
     ...submissionTemplate.matchAll(/^\s+- type: ([\w-]+)$/gm),
   ].map((match) => match[1]);
-  assert.deepEqual(submissionFields, ['textarea', 'checkboxes']);
+  assert.deepEqual(submissionFields, ['file', 'checkboxes']);
   assert.match(submissionTemplate, /^title: '\[Guide submission\]: '/m);
   assert.match(submissionTemplate, /Use the guide title for the GitHub issue title above/);
   assert.match(submissionTemplate, /Publishing permission/);
@@ -151,7 +151,7 @@ test('the guide landing page is indexed and the writer tool is not', async () =>
   const updateFields = [
     ...updateTemplate.matchAll(/^\s+- type: ([\w-]+)$/gm),
   ].map((match) => match[1]);
-  assert.deepEqual(updateFields, ['input', 'textarea', 'checkboxes']);
+  assert.deepEqual(updateFields, ['input', 'file', 'checkboxes']);
   assert.match(updateTemplate, /^title: '\[Guide update\]: '/m);
   assert.match(updateTemplate, /Link to the existing guide/);
   assert.match(updateTemplate, /Complete updated guide Markdown/);
