@@ -6,9 +6,18 @@ body:
     id: guide_markdown
     attributes:
       label: Complete guide Markdown
-      description: Upload the complete guide Markdown file (.md), copied from the [on-site guide writer](https://infinitewarfarecommunity.com/write/preview). Use the guide title for the GitHub issue title above, and attach any image files separately.
+      description: Upload the complete guide Markdown file (.md), downloaded from the [on-site guide writer](https://infinitewarfarecommunity.com/write/preview). Use the guide title for the GitHub issue title above.
     validations:
       required: true
+
+  - type: upload
+    id: guide_images
+    attributes:
+      label: Guide images
+      description: Upload all images used in your guide. You can select multiple images. Make sure the image filenames match the references in your Markdown.
+    validations:
+      required: false
+
   - type: checkboxes
     id: publishing
     attributes:
