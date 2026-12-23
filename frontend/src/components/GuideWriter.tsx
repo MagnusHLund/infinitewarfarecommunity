@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { setupGuideLightbox } from '../scripts/guide-lightbox'
 import { setupGuideToc } from '../scripts/guide-toc'
 import GuideEditorToolbar from './guide-writer/GuideEditorToolbar'
 import GuideTextEditor from './guide-writer/GuideTextEditor'
@@ -150,6 +151,11 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
   useEffect(() => {
     if (mode !== 'preview' || !previewFrame.current) return
     return setupGuideToc(previewFrame.current)
+  }, [mode, previewDocument])
+
+  useEffect(() => {
+    if (mode !== 'preview' || !previewFrame.current) return
+    return setupGuideLightbox(previewFrame.current)
   }, [mode, previewDocument])
 
   function updateMarkdown(value: string) {

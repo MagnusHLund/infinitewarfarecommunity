@@ -859,6 +859,286 @@ p {
   background: transparent;
 }
 
+.prose a[data-guide-lightbox],
+.prose img[data-guide-lightbox] {
+  cursor: zoom-in;
+}
+
+.guide-lightbox-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(58px, 8vh, 72px) 12px clamp(20px, 4vh, 32px);
+  border: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  background: transparent;
+  color: var(--ink);
+}
+
+.guide-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.48);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.guide-lightbox-panel {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.guide-lightbox-heading,
+.guide-lightbox-caption {
+  width: fit-content;
+  max-width: min(100%, 1200px);
+  box-sizing: border-box;
+  padding: 0.9rem 1.35rem;
+  border: 1px solid rgba(244, 223, 63, 0.2);
+  border-radius: var(--radius-medium);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(208, 178, 26, 0.08),
+      transparent 18rem
+    ),
+    linear-gradient(150deg, rgba(21, 31, 44, 0.96), rgba(12, 18, 27, 0.96));
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.guide-lightbox-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.guide-lightbox-caption p {
+  margin: 0;
+  color: #d3d9e3;
+  font-size: clamp(0.82rem, 3.6vw, 1rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.guide-lightbox-stage {
+  position: relative;
+  width: min(92vw, 1200px, calc(100vw - 10rem));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72vh;
+  max-height: 72dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-card);
+  object-fit: contain;
+}
+
+.guide-lightbox-close,
+.guide-lightbox-navigation {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(198, 211, 234, 0.2);
+  background: rgba(16, 23, 34, 0.92);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.guide-lightbox-close {
+  position: fixed;
+  top: var(
+    --lightbox-close-top,
+    max(1rem, calc(env(safe-area-inset-top, 0px) + 0.5rem))
+  );
+  right: max(
+    1rem,
+    calc(env(safe-area-inset-right, 0px) + clamp(0.5rem, 2vw, 1.25rem))
+  );
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.guide-lightbox-navigation {
+  position: fixed;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  color: var(--blue-bright);
+  line-height: 1;
+}
+
+.guide-lightbox-navigation svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide-lightbox-close svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+}
+
+.guide-lightbox-previous {
+  left: max(
+    1rem,
+    calc(env(safe-area-inset-left, 0px) + clamp(0.5rem, 2vw, 1.25rem))
+  );
+}
+
+.guide-lightbox-next {
+  right: max(
+    1rem,
+    calc(env(safe-area-inset-right, 0px) + clamp(0.5rem, 2vw, 1.25rem))
+  );
+}
+
+.guide-lightbox-close:hover,
+.guide-lightbox-navigation:hover {
+  border-color: rgba(244, 223, 63, 0.58);
+  background: rgba(244, 223, 63, 0.1);
+  color: var(--ink);
+  box-shadow: 0 0 24px rgba(231, 205, 45, 0.14);
+}
+
+.guide-lightbox-position {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--blue-bright);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.guide-lightbox-position[hidden],
+.guide-lightbox-heading[hidden],
+.guide-lightbox-heading h2[hidden],
+.guide-lightbox-caption p[hidden],
+.guide-lightbox-navigation[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .guide-lightbox-dialog {
+    padding:
+      max(3.75rem, calc(env(safe-area-inset-top, 0px) + 2.75rem))
+      12px
+      max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+  }
+
+  .guide-lightbox-panel {
+    gap: 0.6rem;
+  }
+
+  .guide-lightbox-heading,
+  .guide-lightbox-caption {
+    padding: 0.75rem 1rem;
+  }
+
+  .guide-lightbox-stage {
+    width: min(100%, calc(100vw - 8.5rem));
+  }
+
+  .guide-lightbox-image {
+    max-height: 58vh;
+    max-height: 58dvh;
+  }
+
+  .guide-lightbox-close {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .guide-lightbox-navigation {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .guide-lightbox-navigation svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .guide-lightbox-close {
+    top: var(--lightbox-close-top, var(--lightbox-control-inset, 1rem));
+    right: var(--lightbox-control-inset, 1rem);
+  }
+
+  .guide-lightbox-previous {
+    left: var(--lightbox-control-inset, 1rem);
+  }
+
+  .guide-lightbox-next {
+    right: var(--lightbox-control-inset, 1rem);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .guide-lightbox-dialog {
+    padding:
+      max(3.25rem, calc(env(safe-area-inset-top, 0px) + 2.5rem))
+      12px
+      max(0.75rem, calc(env(safe-area-inset-bottom, 0px) + 0.25rem));
+  }
+
+  .guide-lightbox-panel {
+    gap: 0.4rem;
+  }
+
+  .guide-lightbox-heading,
+  .guide-lightbox-caption {
+    padding: 0.6rem 1rem;
+  }
+
+  .guide-lightbox-image {
+    max-height: min(44vh, calc(100dvh - 14rem));
+    max-height: min(44dvh, calc(100dvh - 14rem));
+  }
+}
+
 .related-guides {
   position: relative;
   overflow: hidden;

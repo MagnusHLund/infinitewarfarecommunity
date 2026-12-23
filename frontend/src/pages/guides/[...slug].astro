@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { execFileSync } from 'node:child_process';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ButtonLink from '../../components/ButtonLink.astro';
+import GuideLightbox from '../../components/GuideLightbox.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
 export async function getStaticPaths() {
@@ -191,9 +192,9 @@ const articleData = {
           </ol>
         </nav>
       )}
-      <div class="prose">
+      <GuideLightbox>
         <Content />
-      </div>
+      </GuideLightbox>
     </div>
 
     {relatedArticles.length > 0 && (

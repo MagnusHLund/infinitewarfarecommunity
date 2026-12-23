@@ -46,6 +46,24 @@ Use the [writing and preview tool](https://infinitewarfarecommunity.com/write/pr
 
 After review, a maintainer saves the pictures under src/content/articles/images/ and adds them to the article with descriptive alt text. A cover image can also be added to the article metadata so it appears at the top of the guide and in social previews.
 
+## Add image lightboxes
+
+Published guides and the writing preview support clickable images with a shared lightbox. Link to the full-size image and add `data-guide-lightbox` to the link. Add `data-lightbox-title`, `data-lightbox-caption`, and a shared `data-lightbox-group` to show heading and caption text and let readers move between related images. Images inside the link provide the lightbox's alt text; text-only links can provide `data-lightbox-alt`.
+
+```html
+<a
+  href="/images/power-switch.jpg"
+  data-guide-lightbox
+  data-lightbox-group="power-switches"
+  data-lightbox-title="Power Switches"
+  data-lightbox-caption="Spawn power switch, beside the M1 wall-buy."
+>
+  <img src="/images/power-switch.jpg" alt="Power switch beside the M1 wall-buy">
+</a>
+```
+
+Images with the same group value share previous/next navigation. If the group is omitted, all lightbox images in that guide belong to the same group.
+
 The content schema checks required fields, date formats, category names, description length, and image details during the site build. A failed build points to the file and field that needs attention.
 
 ## SEO and editorial checklist

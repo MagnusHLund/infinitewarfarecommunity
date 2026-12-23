@@ -1,0 +1,12 @@
+<div class="prose" data-guide-lightbox-content>
+  <slot />
+</div>
+
+<script>
+  import { setupGuideLightbox } from '../scripts/guide-lightbox';
+
+  const contents = document.querySelectorAll<HTMLElement>(
+    '[data-guide-lightbox-content]',
+  );
+  for (const content of contents) setupGuideLightbox(content);
+</script>
