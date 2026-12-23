@@ -238,7 +238,9 @@ body.guide-preview-body {
   border: 0;
   position: relative;
   min-height: 800px;
-  overflow: hidden;
+  /* `clip` (not `hidden`) keeps content contained without turning this into a
+     scroll container, which would otherwise break the sticky TOC inside. */
+  overflow: clip;
 }
 
 .guide-editor-message {
